@@ -1,0 +1,491 @@
+[
+    {
+        "id": "2d030a3f272dce03",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "98d5fac648a03327",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b896d5c1ebf8a56e",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "123350b4f6bdcd05",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "08faf9d01d8ccda9",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "b896d5c1ebf8a56e",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "123350b4f6bdcd05",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bea33bb1366a216a",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "08faf9d01d8ccda9",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "aedce6336278d843",
+        "type": "ui-page",
+        "name": "Page 2",
+        "ui": "b896d5c1ebf8a56e",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "123350b4f6bdcd05",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "mqtt_broker_local",
+        "type": "mqtt-broker",
+        "name": "Local MQTT",
+        "broker": "192.168.x.x",
+        "port": "1883",
+        "clientid": "NodeRedClient",
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "f9e3783b284007c1",
+        "type": "websocket-listener",
+        "path": "/ws/stress",
+        "wholemsg": "false"
+    },
+    {
+        "id": "dfc2335c829ee062",
+        "type": "debug",
+        "z": "2d030a3f272dce03",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "083d62a26bf831a5",
+        "type": "mqtt in",
+        "z": "2d030a3f272dce03",
+        "name": "",
+        "topic": "homeTrainerCastres/Group3-A/MAC",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "98d5fac648a03327",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 340,
+        "y": 600,
+        "wires": [
+            [
+                "dfc2335c829ee062"
+            ]
+        ]
+    },
+    {
+        "id": "d3fab0c4dca85498",
+        "type": "ui-gauge",
+        "z": "2d030a3f272dce03",
+        "name": "GSR OK",
+        "group": "bea33bb1366a216a",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "400",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "650",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "1500",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 540,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89eb3b2da73433d9",
+        "type": "ui-chart",
+        "z": "2d030a3f272dce03",
+        "group": "bea33bb1366a216a",
+        "name": "",
+        "label": "chart",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 430,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_gsr",
+        "type": "mqtt in",
+        "z": "2d030a3f272dce03",
+        "name": "GSR Input",
+        "topic": "homeTrainerCastres/Group3-A/GSR",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "98d5fac648a03327",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 280,
+        "y": 900,
+        "wires": [
+            [
+                "function_stress",
+                "89eb3b2da73433d9",
+                "d3fab0c4dca85498",
+                "9e811416323f4469",
+                "010b99dece89a19c"
+            ]
+        ]
+    },
+    {
+        "id": "function_stress",
+        "type": "function",
+        "z": "2d030a3f272dce03",
+        "name": "Calculate Stress",
+        "func": "let gsr = Number(msg.payload);\n\nlet cmd = '';\nlet oledText = '';\n\nif (gsr < 400) {\n    cmd = 'PLAY_LOW';\n    oledText = 'STRESS: LOW';\n} else if (gsr < 650) {\n    cmd = 'PLAY_MID';\n    oledText = 'STRESS: MEDIUM';\n} else {\n    cmd = 'PLAY_HIGH';\n    oledText = 'STRESS: HIGH';\n}\n\n// Combine cmd + OLED dans un seul payload\nmsg.payload = cmd + \";OLED:\" + oledText;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 900,
+        "wires": [
+            [
+                "mqtt_out_cmd",
+                "mqtt_out_oled"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_cmd",
+        "type": "mqtt out",
+        "z": "2d030a3f272dce03",
+        "name": "Send Music Command",
+        "topic": "homeTrainerCastres/Group3-A/CMD",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "98d5fac648a03327",
+        "x": 780,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "mqtt_out_oled",
+        "type": "mqtt out",
+        "z": "2d030a3f272dce03",
+        "name": "Send OLED Text",
+        "topic": "homeTrainerCastres/Group3-A/CMD",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "98d5fac648a03327",
+        "x": 770,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "2fa4ec956ed06fb0",
+        "type": "ui-notification",
+        "z": "2d030a3f272dce03",
+        "ui": "b896d5c1ebf8a56e",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "Alerte",
+        "x": 870,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9e811416323f4469",
+        "type": "function",
+        "z": "2d030a3f272dce03",
+        "name": "Stress alert",
+        "func": "// msg.payload doit contenir la valeur GSR ou le niveau de stress (ex: PLAY_LOW/MID/HIGH)\nlet gsr = Number(msg.payload); // si tu envoies la valeur brute\n// ou\n// let stressLevel = msg.payload; // si tu envoies PLAY_LOW / PLAY_MID / PLAY_HIGH\n\nlet alertMsg = null;\n\n// Si on utilise la valeur GSR brute\nif(gsr >= 650) { // seuil HIGH stress\n    alertMsg = {\n        payload: \"⚠️ Attention, stress élevé !\",\n        severity: \"high\" // tu peux utiliser pour configurer un widget coloré\n    };\n}\n\n// Si tu veux envoyer sur MQTT, Slack, email, etc.\nreturn alertMsg ? alertMsg : null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 800,
+        "wires": [
+            [
+                "2fa4ec956ed06fb0"
+            ]
+        ]
+    },
+    {
+        "id": "010b99dece89a19c",
+        "type": "websocket out",
+        "z": "2d030a3f272dce03",
+        "name": "WebSocket Listener",
+        "server": "f9e3783b284007c1",
+        "client": "",
+        "x": 620,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "9f6db7be6b06a616",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.29.0"
+        }
+    }
+]
